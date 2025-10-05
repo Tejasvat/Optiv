@@ -6,19 +6,16 @@ import Results from './pages/Results';
 
 function App() {
   const [theme, setTheme] = useState('light');
-  
+ 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    setTheme(savedTheme);
+    // Apply theme to document
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
-  
+ 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
+    setTheme(theme === 'light' ? 'dark' : 'light');
   };
-  
+ 
   return (
     <Router>
       <div className={theme === 'dark' ? 'dark' : ''}>
